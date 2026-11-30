@@ -122,7 +122,11 @@ public class BoardCell {
             g.fillRect(x, y, width, height);
         }
 
-        else {
+        else if (initial=='X'){
+            g.setColor(Color.BLACK);
+            g.fillRect(x,y,width,height);
+        }
+        else{
             g.setColor(Color.WHITE);
             g.fillRect(x, y, width, height);
 
