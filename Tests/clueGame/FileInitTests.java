@@ -69,7 +69,7 @@ public class FileInitTests {
                 if (cell.isDoorway())
                     numDoors++;
             }
-        assertEquals(18, numDoors);
+        assertEquals(19, numDoors);
     }
 
     @Test
@@ -82,7 +82,7 @@ public class FileInitTests {
         assertFalse(cell.isRoomCenter());
         assertFalse(cell.isDoorway());
 
-        cell = board.getCell(19, 9);
+        cell = board.getCell(21, 9);
         room = board.getRoom(cell);
         assertTrue(room != null);
         assertEquals(room.getName(), "Foyer");

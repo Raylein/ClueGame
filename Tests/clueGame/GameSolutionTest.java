@@ -7,6 +7,7 @@ import clueGame.*;
 
 public class GameSolutionTest {
     private static Board board;
+    private static ComputerPlayer[] computers;
 
     private BoardCell centerOf(Card roomCard) {
         for (Room r : board.getRoomMap().values())
@@ -42,6 +43,8 @@ public class GameSolutionTest {
         // Adjust file names/paths to match your project
         board.setConfigFiles("ClueLayout.csv", "ClueSetup.txt");
         board.initialize();
+
+        computers = board.getNonPlayerCharacters().toArray(new ComputerPlayer[0]);
     }
 
     private static Card person(String n) { return new Card(n, CardType.PERSON); }
@@ -205,11 +208,13 @@ public class GameSolutionTest {
 
     @Test
     public void selectTargetNoRoomsIsRandom() {
-        ComputerPlayer cp = new ComputerPlayer("CP", "red", 0, 0);
-        cp.currentCell = walkways().get(0);
+        ComputerPlayer cp = computers[0];
+        cp.updateSeen(board.getRoomCards()[6]);
         BoardCell[] targets = walkways().subList(1, 4).toArray(new BoardCell[0]);
         Set<BoardCell> picked = new HashSet<>();
-        for (int i = 0; i < 200; i++) picked.add(cp.selectTarget(targets, board.getRoomCards()));
+        for (int i = 0; i < 200; i++) {
+            picked.add(cp.selectTarget(targets, board.getRoomCards()));
+        }
         assertEquals(new HashSet<>(Arrays.asList(targets)), picked);
     }
 
@@ -220,8 +225,10 @@ public class GameSolutionTest {
         list.add(roomCell);
         BoardCell[] targets = list.toArray(new BoardCell[0]);
         for (int i = 0; i < 50; i++) {
-            ComputerPlayer cp = new ComputerPlayer("CP", "red", 0, 0);
+            ComputerPlayer cp = computers[0];
+            cp.updateSeen(board.getRoomCards()[6]);
             cp.currentCell = walkways().get(0);
+            System.out.print(roomCell.getRoom().getName() +" "+ cp.selectTarget(targets,board.getRoomCards()).getRoom().getName());
             assertEquals(roomCell, cp.selectTarget(targets, board.getRoomCards()));
         }
     }

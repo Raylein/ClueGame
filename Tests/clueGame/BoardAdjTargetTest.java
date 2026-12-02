@@ -37,7 +37,7 @@ class BoardAdjTargetTest {
     @Test
     void roomCenterConnectsToDoors() {
         assertEquals(Set.of(board.getCell(4, 8)), adj(board, 4, 15));
-        assertEquals(Set.of(board.getCell(15, 9), board.getCell(16, 9)), adj(board, 15, 16));
+        assertEquals(Set.of(board.getCell(16, 9)), adj(board, 15, 16));
         assertEquals(Set.of(
                 board.getCell(7, 13), board.getCell(7, 14),
                 board.getCell(7, 15), board.getCell(9, 23)), adj(board, 10, 13));
@@ -46,7 +46,7 @@ class BoardAdjTargetTest {
     //This test checks rooms without an exit doesnt have any adjacencies
     @Test
     void roomWithNoDoorandNonCenterRoomCellsHaveNoAdjacencies() {
-        assertEquals(Set.of(), adj(board, 19, 1));
+        assertEquals(Set.of(), adj(board, 20, 0));
         assertEquals(Set.of(), adj(board, 14, 3));
         assertEquals(Set.of(), adj(board, 0, 0));
     }

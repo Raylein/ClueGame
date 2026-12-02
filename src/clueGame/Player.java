@@ -60,8 +60,6 @@ public abstract class Player {
 
         Board board = Board.getInstance();
         currentCell = board.getCell(row, column);
-
-        board.repaint();
     }
 
     public Card disproveSuggestion(Solution suggestion){

@@ -129,20 +129,4 @@ public class GameControlPanel extends JPanel {
     public void setGuessResult(String result){
         textField4.setText(result);
     }
-
-    public static void main(String[] args){
-
-        GameControlPanel panel = new GameControlPanel();
-        panel.setTurn(new ComputerPlayer("Mario", "Red", 0,0));
-        panel.setRoll(3);
-        panel.setGuess("I have no guess!");
-        panel.setGuessResult("So you have nothing?");
-
-
-        JFrame frame = new JFrame("Game Control");
-        frame.add(panel);
-        frame.setSize(1000, 150);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setVisible(true);
-    }
 }

@@ -45,6 +45,14 @@ public class ComputerPlayer extends Player{
 
     public BoardCell selectTarget(BoardCell[] targets, Card[] roomDeck){
         List<BoardCell> unseenRooms = new ArrayList<>();
+        List<String> names = new ArrayList<>();
+        for(Card c : seen){
+            names.add(c.getCardName());
+        }
+        if(!names.contains(this.getCurrentCell().getRoom().getName())){
+            return this.getCurrentCell();
+        }
+
         for (BoardCell t : targets) {
             if (!t.getIsRoom()) continue;
             for (Card card : roomDeck) {

@@ -133,38 +133,4 @@ public class ClueCardPanel extends JPanel {
         field.setEditable(false);
         return field;
     }
-
-    // Just a test run to see how the field looks and works.
-    static void main() throws FileNotFoundException, BadConfigFormatException {
-        Board board = Board.getInstance();
-        board.setConfigFiles("ClueLayout.csv", "ClueSetup.txt");
-        board.initialize();
-
-        HumanPlayer player = board.getPlayerCharacter();
-        ComputerPlayer[] computers =
-                board.getNonPlayerCharacters().toArray(new ComputerPlayer[0]);
-
-        player.updateSeen(board.getPeopleCards()[0], computers[0]);
-
-        JFrame frame = new JFrame("Known Cards");
-        ClueCardPanel clueCardPanel = new ClueCardPanel();
-
-        clueCardPanel.updatePanels(player);
-
-        JButton addCard = new JButton("Show Next Card");
-
-        addCard.addActionListener(e -> {
-            player.updateSeen(board.getPeopleCards()[1], computers[2]);
-            clueCardPanel.updatePanels(player);
-        });
-
-        frame.setLayout(new BorderLayout());
-        frame.add(clueCardPanel, BorderLayout.CENTER);
-        frame.add(addCard, BorderLayout.SOUTH);
-
-        frame.pack();
-        frame.setLocationRelativeTo(null);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setVisible(true);
-    }
 }

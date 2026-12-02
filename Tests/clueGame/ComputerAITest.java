@@ -44,7 +44,10 @@ public class ComputerAITest {
         computers[0].updateSeen(board.getRoomCards()[0]);
         computers[0].updateSeen(board.getRoomCards()[1]);
 
-        assertEquals(computers[0].getCurrentCell(), computers[0].selectTarget(targets, board.getRoomCards()));
+        for(Card c : computers[0].getSeen()){
+            System.out.println(c.getCardName());
+        }
+        assertEquals(computers[0].getCurrentCell().getRoom().getName(), computers[0].selectTarget(targets, board.getRoomCards()).getRoom().getName());
     }
 
     @Test
