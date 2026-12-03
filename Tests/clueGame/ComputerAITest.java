@@ -37,17 +37,24 @@ public class ComputerAITest {
     }
 
     @Test
-    public void currentRoomNotSeen(){
-        targets[0] =board.getCell(4,11);
-        targets[1]=board.getCell(8,6);
-        targets[2]=board.getCell(13,27);
-        computers[0].updateSeen(board.getRoomCards()[0]);
-        computers[0].updateSeen(board.getRoomCards()[1]);
+    public void currentRoomNotSeen() {
 
-        for(Card c : computers[0].getSeen()){
-            System.out.println(c.getCardName());
+        BoardCell current = computers[0].getCurrentCell();
+
+        targets[0] = current;
+        targets[1] = board.getCell(8, 6);
+        targets[2] = board.getCell(13, 27);
+
+        // Mark every other room as seen
+        for (Card card : board.getRoomCards()) {
+            if (!card.getCardName().equals(current.getRoom().getName())) {
+                computers[0].updateSeen(card);
+            }
         }
-        assertEquals(computers[0].getCurrentCell().getRoom().getName(), computers[0].selectTarget(targets, board.getRoomCards()).getRoom().getName());
+
+        BoardCell target = computers[0].selectTarget(targets, board.getRoomCards());
+
+        assertEquals(current, target);
     }
 
     @Test
