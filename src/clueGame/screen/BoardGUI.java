@@ -11,6 +11,11 @@ import java.util.*;
 
 public class BoardGUI extends JPanel {
 
+    private GameControlPanel controlPanel;
+
+    public void setControlPanel(GameControlPanel controlPanel) {
+        this.controlPanel = controlPanel;
+    }
     private Board board;
 
     private int currentPlayerIndex = 0;
@@ -100,6 +105,7 @@ public class BoardGUI extends JPanel {
 
         gameStarted = true;
         currentPlayerIndex = 0;
+        board.updateOccupancy();
 
         startTurn();
     }
@@ -116,11 +122,17 @@ public class BoardGUI extends JPanel {
 
         currentRoll = RANDOM.nextInt(6) + 1;
 
+        board.updateOccupancy();
         board.calcTargets(
                 currentPlayer.getCurrentCell(),
                 currentRoll);
 
         board.clearHighlights();
+
+        if (controlPanel != null) {
+            controlPanel.setTurn(currentPlayer);
+            controlPanel.setRoll(currentRoll);
+        }
 
         if (currentPlayer instanceof HumanPlayer) {
 
@@ -219,6 +231,10 @@ public class BoardGUI extends JPanel {
         }
 
         BoardCell selectedCell = board.getCell(row, column);
+        if (selectedCell.getIsRoom() && selectedCell.getRoom() != null
+                && selectedCell.getRoom().getCenterCell() != null) {
+            selectedCell = selectedCell.getRoom().getCenterCell();
+        }
 
         // Check legal destination
         if (!board.getTargets().contains(selectedCell)) {

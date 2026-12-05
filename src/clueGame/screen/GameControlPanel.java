@@ -12,6 +12,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 public class GameControlPanel extends JPanel {
     private JTextField textField1, textField2, textField3, textField4;
+    private JButton nextButton;
 
     public GameControlPanel(){
         setLayout(new BorderLayout());
@@ -20,6 +21,7 @@ public class GameControlPanel extends JPanel {
         JPanel mainPanel = new JPanel(new BorderLayout());
 
         JPanel topPanel = new JPanel(new BorderLayout());
+
 
         JPanel panel1 = new JPanel(new BorderLayout());
         JLabel label1 = new JLabel("Whose turn?");
@@ -38,7 +40,7 @@ public class GameControlPanel extends JPanel {
         panel2.add(labelTextPanel,BorderLayout.NORTH);
 
         JButton button1 = new JButton("Make Accusation");
-        JButton button2 = new JButton("NEXT!");
+        nextButton = new JButton("NEXT!");
 
         JPanel topContents = new JPanel(new BorderLayout());
         JPanel leftContents = new JPanel(new BorderLayout());
@@ -49,7 +51,7 @@ public class GameControlPanel extends JPanel {
         JPanel buttonPanel = new JPanel(new BorderLayout());
 
         buttonPanel.add(button1, BorderLayout.WEST);
-        buttonPanel.add(button2, BorderLayout.CENTER);
+        buttonPanel.add(nextButton, BorderLayout.CENTER);
 
         topContents.add(buttonPanel, BorderLayout.EAST);
         topPanel.add(topContents,BorderLayout.CENTER);
@@ -107,6 +109,10 @@ public class GameControlPanel extends JPanel {
                     return Color.LIGHT_GRAY;
                 }
         }
+    }
+
+    public void setNextListener(java.awt.event.ActionListener listener) {
+        nextButton.addActionListener(listener);
     }
 
     public void setTurn(Player player){

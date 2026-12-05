@@ -181,6 +181,7 @@ public class Board {
         }
     }
 
+    //Loads up the initial config of the board and resets it when running a new game to ensure it is random each time.
     public void loadLayoutConfig()
             throws FileNotFoundException, BadConfigFormatException {
 
@@ -367,6 +368,8 @@ public class Board {
                 new HashSet<>(Set.of(startCell)));
     }
 
+    //Finds valid targets that can be moved too
+    //They cant to occupied spaces or spaces that are not highlighted
     private void findTargets(BoardCell currentCell,
                              int remainingSteps,
                              Set<BoardCell> visitedCells) {
@@ -459,6 +462,7 @@ public class Board {
         updateOccupancy();
     }
 
+    //Handles the suggestion made by the computer player and the human player to ensure everything is good.
     public Card handleSuggestion(Solution suggestion,
                                  Player suggester) {
 

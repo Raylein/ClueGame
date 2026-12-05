@@ -18,6 +18,8 @@ public abstract class Player {
         this.row = row;
         this.column = column;
     }
+
+    //Getters and Setters here
     public void setCurrentCell(BoardCell newCell){
         currentCell=newCell;
     }
@@ -62,6 +64,7 @@ public abstract class Player {
         currentCell = board.getCell(row, column);
     }
 
+    //Disproves the suggestion made by the player.
     public Card disproveSuggestion(Solution suggestion){
         List<Card> matches = new ArrayList<>();
         for (Card c : hand){
@@ -76,6 +79,7 @@ public abstract class Player {
         return matches.get(new Random().nextInt(matches.size()));
     }
 
+    //Updates cards through out thr game as they get played/seen by other players.
     public void updateSeen(Card card, Player player) {
         seen.add(card);
         seenBy.put(card, player);
@@ -85,6 +89,7 @@ public abstract class Player {
         return seenBy;
     }
 
+    //Draws the current location of all the players at the current time on the board.
     public void draw(Graphics g, int cellWidth, int cellHeight) {
         if (currentCell == null) {
             return;

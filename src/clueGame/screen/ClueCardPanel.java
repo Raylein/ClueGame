@@ -14,6 +14,7 @@ public class ClueCardPanel extends JPanel {
     private JPanel roomsInHand, roomsSeen;
     private JPanel weaponsInHand, weaponsSeen;
 
+    //Start of the card panel used in the actual CLueGame panel.
     public ClueCardPanel() {
         setLayout(new GridLayout(3, 1));
         setBorder(BorderFactory.createTitledBorder("Known Cards"));
@@ -64,6 +65,7 @@ public class ClueCardPanel extends JPanel {
         repaint();
     }
 
+    //Fills in all the seen cards that the player has.
     private void fillSeen(JPanel panel, Player player, CardType type) {
         panel.removeAll();
         boolean any = false;
@@ -88,6 +90,7 @@ public class ClueCardPanel extends JPanel {
         }
     }
 
+    //Get the color of the player to set them apart
     private Color getPlayerColor(String color) {
         if (color == null) {
             return Color.WHITE;
@@ -128,6 +131,7 @@ public class ClueCardPanel extends JPanel {
         }
     }
 
+    //Simply makes the text field so they can read.
     private JTextField makeField(String text) {
         JTextField field = new JTextField(text);
         field.setEditable(false);

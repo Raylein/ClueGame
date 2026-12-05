@@ -20,6 +20,7 @@ public class BoardCell {
         this.column = column;
     }
 
+    //Setters and getters
     public void addAdjacency(BoardCell cell) {
         adjList.add(cell);
     }
@@ -84,6 +85,7 @@ public class BoardCell {
         return isRoom;
     }
 
+    //Checks if something is a doorway to ensure that it can be walked through
     public boolean isDoorway() {
         if (this.getDoorDirection() != DoorDirection.NONE) {
             return true;
@@ -116,6 +118,7 @@ public class BoardCell {
         return highlighted;
     }
 
+    //Ensures that every room is colored the correct color to make sure the rooms are different
     public void draw(Graphics g, int x, int y, int width, int height) {
 
         if (isRoom) {
@@ -170,6 +173,7 @@ public class BoardCell {
         }
     }
 
+    //Getter for the correct color.
     private Color getRoomColor() {
         switch (initial) {
             case 'C':

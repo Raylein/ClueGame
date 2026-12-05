@@ -8,12 +8,14 @@ public class Solution {
     private final Card person;
     private final Card weapon;
 
+    //Constructor for Solution
     public Solution(Card person, Card room, Card weapon) {
         this.person = person;
         this.room = room;
         this.weapon = weapon;
     }
 
+    //Sets the values for a Solution variable.
     public Solution(Card[] peopleCards,Card[] roomCards,Card[] weaponCards){
         int peopleSize= peopleCards.length;
         int weaponSize = weaponCards.length;
@@ -28,6 +30,7 @@ public class Solution {
 
     }
 
+    //Getters
     public Card getPerson(){
         return person;
     }
