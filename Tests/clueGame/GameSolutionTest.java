@@ -1,9 +1,11 @@
 package clueGame;
 
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
 import java.util.*;
-import org.junit.jupiter.api.*;
-import clueGame.*;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class GameSolutionTest {
     private static Board board;
@@ -38,7 +40,7 @@ public class GameSolutionTest {
     }
 
     @BeforeAll
-    public static void setUp() throws Exception{
+    public static void setUp() throws Exception {
         board = Board.getInstance();
         // Adjust file names/paths to match your project
         board.setConfigFiles("ClueLayout.csv", "ClueSetup.txt");
@@ -47,42 +49,50 @@ public class GameSolutionTest {
         computers = board.getNonPlayerCharacters().toArray(new ComputerPlayer[0]);
     }
 
-    private static Card person(String n) { return new Card(n, CardType.PERSON); }
-    private static Card weapon(String n) { return new Card(n, CardType.WEAPON); }
-    private static Card room(String n)   { return new Card(n, CardType.ROOM); }
+    private static Card person(String n) {
+        return new Card(n, CardType.PERSON);
+    }
+
+    private static Card weapon(String n) {
+        return new Card(n, CardType.WEAPON);
+    }
+
+    private static Card room(String n) {
+        return new Card(n, CardType.ROOM);
+    }
 
     @Test
-    public void accusationCorrect(){
+    public void accusationCorrect() {
         Solution s = board.getSolution();
         assertTrue(board.checkAccusation(s.getPerson(), s.getWeapon(), s.getRoom()));
     }
 
     @Test
-    public void accusationWrongPerson(){
+    public void accusationWrongPerson() {
         Solution s = board.getSolution();
         assertFalse(board.checkAccusation(person("Nobody"), s.getWeapon(), s.getWeapon()));
     }
 
     @Test
-    public void accusationWrongRoom(){
+    public void accusationWrongRoom() {
         Solution s = board.getSolution();
         assertFalse(board.checkAccusation(s.getPerson(), s.getWeapon(), room("Nowhere")));
     }
 
     @Test
-    public void accusationWrongWeapon(){
+    public void accusationWrongWeapon() {
         Solution s = board.getSolution();
         assertFalse(board.checkAccusation(s.getPerson(), weapon("Nothing"), s.getRoom()));
     }
 
     @Test
-    public void accusationAllWrong(){
+    public void accusationAllWrong() {
         assertFalse(board.checkAccusation(person("Nobody"), weapon("Nothing"), room("Nowhere")));
     }
 
     @Test
-    public void disproveNoMatchReturnsNull(){
-        Player p = new ComputerPlayer("P","red", 0, 0);
+    public void disproveNoMatchReturnsNull() {
+        Player p = new ComputerPlayer("P", "red", 0, 0);
         p.updateHand(person("A"));
         p.updateHand(weapon("B"));
         p.updateHand(room("C"));
@@ -91,8 +101,8 @@ public class GameSolutionTest {
     }
 
     @Test
-    public void disproveOneMatchReturnThatCard(){
-        Player p = new ComputerPlayer("P","red", 0, 0);
+    public void disproveOneMatchReturnThatCard() {
+        Player p = new ComputerPlayer("P", "red", 0, 0);
         p.updateHand(person("A"));
         Card w = weapon("Gun");
         p.updateHand(w);
@@ -101,32 +111,30 @@ public class GameSolutionTest {
     }
 
     @Test
-    public void disproveMultipleMatchesIsRandom(){
-        Player p = new ComputerPlayer("P","red", 0, 0);
+    public void disproveMultipleMatchesIsRandom() {
+        Player p = new ComputerPlayer("P", "red", 0, 0);
         Card a = person("A");
         Card b = weapon("B");
         Card c = room("C");
         p.updateHand(a);
         p.updateHand(b);
         p.updateHand(c);
-        Solution sug = new Solution(a,b,c);
+        Solution sug = new Solution(a, b, c);
         int ca = 0;
         int cb = 0;
         int cc = 0;
-        for (int i = 0; i < 300; i++){
+        for (int i = 0; i < 300; i++) {
             Card r = p.disproveSuggestion(sug);
-            if (r.equals(a)){
+            if (r.equals(a)) {
                 ca++;
-            }
-            else if(r.equals(b)){
+            } else if (r.equals(b)) {
                 cb++;
-            }
-            else if(r.equals(c)){
+            } else if (r.equals(c)) {
                 cc++;
             }
         }
 
-        assertEquals(300, ca+cb+cc);
+        assertEquals(300, ca + cb + cc);
         assertTrue(ca > 0 && cb > 0 && cc > 0);
     }
 
@@ -137,14 +145,14 @@ public class GameSolutionTest {
     }
 
     @Test
-    public void handleSuggestionNobodyDisproves(){
+    public void handleSuggestionNobodyDisproves() {
         List<Player> ps = clearedPlayers();
         Solution sug = new Solution(person("X"), room("Y"), weapon("Z"));
         assertNull(board.handleSuggestion(sug, ps.get(0)));
     }
 
     @Test
-    public  void handleSuggestionOnlySuggesterCanDisprove(){
+    public void handleSuggestionOnlySuggesterCanDisprove() {
         List<Player> ps = clearedPlayers();
         ps.get(1).updateHand(person("X"));
         Solution sug = new Solution(person("X"), room("Y"), weapon("Z"));
@@ -152,7 +160,7 @@ public class GameSolutionTest {
     }
 
     @Test
-    public void handleSuggestionOnlyHumanCanDisprove(){
+    public void handleSuggestionOnlyHumanCanDisprove() {
         List<Player> ps = clearedPlayers();
         Card x = person("X");
         ps.get(0).updateHand(x);
@@ -228,7 +236,7 @@ public class GameSolutionTest {
             ComputerPlayer cp = computers[0];
             cp.updateSeen(board.getRoomCards()[6]);
             cp.currentCell = walkways().get(0);
-            System.out.print(roomCell.getRoom().getName() +" "+ cp.selectTarget(targets,board.getRoomCards()).getRoom().getName());
+            System.out.print(roomCell.getRoom().getName() + " " + cp.selectTarget(targets, board.getRoomCards()).getRoom().getName());
             assertEquals(roomCell, cp.selectTarget(targets, board.getRoomCards()));
         }
     }

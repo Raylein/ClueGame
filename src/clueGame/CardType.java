@@ -7,10 +7,11 @@ public enum CardType {
 
     private String label;
 
-    private CardType(String label){
-        this.label=label;
+    private CardType(String label) {
+        this.label = label;
     }
-    public String getLabel(){
+
+    public String getLabel() {
         return label;
     }
 }

@@ -1,10 +1,8 @@
 package clueGame;
 
+import java.awt.*;
 import java.util.HashSet;
 import java.util.Set;
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.Graphics;
 
 public class BoardCell {
     private final int row, column;
@@ -102,11 +100,11 @@ public class BoardCell {
         return this.room;
     }
 
-    public int getRow(){
+    public int getRow() {
         return row;
     }
 
-    public int getColumn(){
+    public int getColumn() {
         return column;
     }
 
@@ -124,13 +122,10 @@ public class BoardCell {
         if (isRoom) {
             g.setColor(getRoomColor());
             g.fillRect(x, y, width, height);
-        }
-
-        else if (initial=='X'){
+        } else if (initial == 'X') {
             g.setColor(Color.BLACK);
-            g.fillRect(x,y,width,height);
-        }
-        else{
+            g.fillRect(x, y, width, height);
+        } else {
             g.setColor(Color.WHITE);
             g.fillRect(x, y, width, height);
 

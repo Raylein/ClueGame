@@ -1,14 +1,21 @@
 package clueGame;
 
-import static org.junit.jupiter.api.Assertions.*;
-import java.util.*;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 public class ComputerAITest {
     private static Board board;
     private static ComputerPlayer[] computers;
     private static BoardCell[] targets;
+
     @BeforeAll
     public static void setUp() throws Exception {
         board = Board.getInstance();
@@ -20,10 +27,10 @@ public class ComputerAITest {
     }
 
     @Test
-    public void noRooms(){
-        targets[0] = board.getCell(4,4);
-        targets[1]=board.getCell(7,8);
-        targets[2]=board.getCell(13,4);
+    public void noRooms() {
+        targets[0] = board.getCell(4, 4);
+        targets[1] = board.getCell(7, 8);
+        targets[2] = board.getCell(13, 4);
 
         computers[0].updateSeen(board.getPeopleCards()[0]);
         computers[0].updateSeen(board.getPeopleCards()[1]);
@@ -31,7 +38,7 @@ public class ComputerAITest {
         computers[0].updateSeen(board.getWeaponCards()[0]);
         computers[0].updateSeen(board.getWeaponCards()[1]);
         computers[0].updateSeen(board.getWeaponCards()[2]);
-        BoardCell target = computers[0].selectTarget(targets,board.getRoomCards());
+        BoardCell target = computers[0].selectTarget(targets, board.getRoomCards());
 
         assertTrue(Arrays.asList(targets).contains(target));
     }
@@ -58,23 +65,23 @@ public class ComputerAITest {
     }
 
     @Test
-    public void currentRoomSeen(){
-        targets[0] =board.getCell(4,11);
-        targets[1]=board.getCell(8,6);
-        targets[2]=board.getCell(13,27);
+    public void currentRoomSeen() {
+        targets[0] = board.getCell(4, 11);
+        targets[1] = board.getCell(8, 6);
+        targets[2] = board.getCell(13, 27);
         computers[0].updateSeen((board.getRoomCards()[6]));
 
-        BoardCell target = computers[0].selectTarget(targets,board.getRoomCards());
+        BoardCell target = computers[0].selectTarget(targets, board.getRoomCards());
         BoardCell[] newTargets = new BoardCell[4];
-        newTargets[0]=targets[0];
-        newTargets[1]=targets[1];
-        newTargets[2]=targets[2];
-        newTargets[3]=computers[0].getCurrentCell();
+        newTargets[0] = targets[0];
+        newTargets[1] = targets[1];
+        newTargets[2] = targets[2];
+        newTargets[3] = computers[0].getCurrentCell();
         assertTrue(Arrays.asList(newTargets).contains(target));
     }
 
     @Test
-    public void roomMatchesLocation(){
+    public void roomMatchesLocation() {
         computers[0].updateSeen(board.getPeopleCards()[0]);
         computers[0].updateSeen(board.getPeopleCards()[1]);
         computers[0].updateSeen(board.getPeopleCards()[2]);
@@ -84,7 +91,7 @@ public class ComputerAITest {
         computers[0].updateSeen(board.getRoomCards()[0]);
         computers[0].updateSeen(board.getRoomCards()[1]);
 
-        Solution suggestion = computers[0].createSuggestion(board.getPeopleCards(),board.getRoomCards(),board.getWeaponCards());
+        Solution suggestion = computers[0].createSuggestion(board.getPeopleCards(), board.getRoomCards(), board.getWeaponCards());
 
         //All initialized players at the very start are set up to start in Graveyard. This may change later so the test
         //may change later as a result
@@ -92,8 +99,8 @@ public class ComputerAITest {
     }
 
     @Test
-    public void onlyOneWeaponAndPerson(){
-        for(int k=0;k<50;k++) {
+    public void onlyOneWeaponAndPerson() {
+        for (int k = 0; k < 50; k++) {
             for (int i = 0; i < board.getWeaponCards().length - 1; i++) {
                 computers[0].updateSeen(board.getWeaponCards()[i]);
             }
@@ -110,8 +117,8 @@ public class ComputerAITest {
     }
 
     @Test
-    public void ManyWeapon(){
-        for(int k=0;k<50;k++) {
+    public void ManyWeapon() {
+        for (int k = 0; k < 50; k++) {
             for (int i = 0; i < board.getWeaponCards().length - 3; i++) {
                 computers[0].updateSeen(board.getWeaponCards()[i]);
             }
@@ -132,7 +139,7 @@ public class ComputerAITest {
 
     @Test
     public void ManyPeople() {
-        for(int k=0;k<50;k++) {
+        for (int k = 0; k < 50; k++) {
             for (int i = 0; i < board.getWeaponCards().length - 1; i++) {
                 computers[0].updateSeen(board.getWeaponCards()[i]);
             }
