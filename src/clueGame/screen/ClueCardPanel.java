@@ -1,18 +1,21 @@
-
 package clueGame.screen;
 
-import clueGame.*;
+import clueGame.Card;
+import clueGame.CardType;
+import clueGame.Player;
 
-import java.awt.*;
 import javax.swing.*;
-import java.io.FileNotFoundException;
+import java.awt.*;
 import java.util.Map;
 import java.util.Set;
 
 public class ClueCardPanel extends JPanel {
-    private JPanel peopleInHand, peopleSeen;
-    private JPanel roomsInHand, roomsSeen;
-    private JPanel weaponsInHand, weaponsSeen;
+    private final JPanel peopleInHand;
+    private final JPanel peopleSeen;
+    private final JPanel roomsInHand;
+    private final JPanel roomsSeen;
+    private final JPanel weaponsInHand;
+    private final JPanel weaponsSeen;
 
     //Start of the card panel used in the actual CLueGame panel.
     public ClueCardPanel() {

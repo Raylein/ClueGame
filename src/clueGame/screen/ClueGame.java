@@ -1,19 +1,20 @@
-
 package clueGame.screen;
 
-import clueGame.*;
+import clueGame.BadConfigFormatException;
+import clueGame.Board;
+import clueGame.HumanPlayer;
 
-import java.awt.BorderLayout;
-import java.io.FileNotFoundException;
 import javax.swing.*;
+import java.awt.*;
+import java.io.FileNotFoundException;
 
 public class ClueGame extends JFrame {
 
-    private Board board;
-    private BoardGUI boardGUI;
+    private final Board board;
+    private final BoardGUI boardGUI;
 
-    private GameControlPanel controlPanel;
-    private ClueCardPanel cardPanel;
+    private final GameControlPanel controlPanel;
+    private final ClueCardPanel cardPanel;
 
     public ClueGame(Board board) {
 
@@ -49,7 +50,7 @@ public class ClueGame extends JFrame {
 
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         Board board = Board.getInstance();
 

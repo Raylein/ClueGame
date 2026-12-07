@@ -1,11 +1,11 @@
 package clueGame;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.io.FileNotFoundException;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class FileInitTests {
     final static int NUM_ROWS = 22;

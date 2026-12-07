@@ -1,28 +1,23 @@
 package clueGame;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Random;
-import java.util.Set;
-import java.util.List;
-import java.util.ArrayList;
+import java.util.*;
 
-public class ComputerPlayer extends Player{
+public class ComputerPlayer extends Player {
     public ComputerPlayer(String name, String color, int row, int column) {
         super(name, color, row, column);
     }
 
-    public Solution createSuggestion(Card[] players, Card[] rooms, Card[] weapons){
+    public Solution createSuggestion(Card[] players, Card[] rooms, Card[] weapons) {
         Room thisRoom = currentCell.getRoom();
         Card room = null;
-        for(Card card : rooms){
-            if(thisRoom.getName().equals(card.getCardName())){
+        for (Card card : rooms) {
+            if (thisRoom.getName().equals(card.getCardName())) {
                 room = card;
             }
         }
         Set<Card> play = new HashSet<>();
-        for(Card card : players){
-            if(!seen.contains(card)){
+        for (Card card : players) {
+            if (!seen.contains(card)) {
                 play.add(card);
             }
         }
@@ -31,8 +26,8 @@ public class ComputerPlayer extends Player{
         Card player = Play[new Random().nextInt(Play.length)];
 
         Set<Card> weap = new HashSet<>();
-        for(Card card : weapons){
-            if(!seen.contains(card)){
+        for (Card card : weapons) {
+            if (!seen.contains(card)) {
                 weap.add(card);
             }
         }
@@ -40,7 +35,7 @@ public class ComputerPlayer extends Player{
         Card[] Weap = weap.toArray(new Card[0]);
         Card weapon = Weap[new Random().nextInt(Weap.length)];
 
-        return new Solution(player,room,weapon);
+        return new Solution(player, room, weapon);
     }
 
     public BoardCell selectTarget(BoardCell[] targets, Card[] roomDeck) {

@@ -1,33 +1,25 @@
-
 package clueGame;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.*;
 
 public class Board {
 
-    private final Set<BoardCell> targets = new HashSet<>();
-
-    private int numRows, numColumns;
-    private BoardCell[][] grid;
-
-    private String layoutConfigFile, setupConfigFile;
-
-    private Map<Character, Room> roomMap = new HashMap<>();
-    private final Set<Character> roomInitials = new HashSet<>();
-
-    private Card[] availableDeck, peopleCards, weaponCards, roomCards;
-
-    private Set<ComputerPlayer> nonPlayerCharacters =
-            new LinkedHashSet<>();
-
-    private HumanPlayer playerCharacter;
-    private Solution solution;
-
-    private final List<Player> players = new ArrayList<>();
-
     // Singleton
     private static Board theInstance;
+    private final Set<BoardCell> targets = new HashSet<>();
+    private final Set<Character> roomInitials = new HashSet<>();
+    private final List<Player> players = new ArrayList<>();
+    private int numRows, numColumns;
+    private BoardCell[][] grid;
+    private String layoutConfigFile, setupConfigFile;
+    private final Map<Character, Room> roomMap = new HashMap<>();
+    private Card[] availableDeck, peopleCards, weaponCards, roomCards;
+    private final Set<ComputerPlayer> nonPlayerCharacters =
+            new LinkedHashSet<>();
+    private HumanPlayer playerCharacter;
+    private Solution solution;
 
     private Board() {
     }
@@ -110,9 +102,7 @@ public class Board {
                     if (parts[0].equalsIgnoreCase("Room")) {
                         roomInitials.add(parts[2].charAt(0));
                     }
-                }
-
-                else if (parts[0].equalsIgnoreCase("Character")) {
+                } else if (parts[0].equalsIgnoreCase("Character")) {
 
                     if (peopleInt == 0) {
 
@@ -132,9 +122,7 @@ public class Board {
                             new Card(parts[1], CardType.PERSON);
 
                     peopleInt++;
-                }
-
-                else if (parts[0].equalsIgnoreCase("Weapon")) {
+                } else if (parts[0].equalsIgnoreCase("Weapon")) {
 
                     weaponCards[weaponsInt++] =
                             new Card(parts[1], CardType.WEAPON);
@@ -225,21 +213,16 @@ public class Board {
                                 cell.getRoom().setLabelCell(cell);
                             }
 
-                            case '^' ->
-                                    cell.setDoorDirection(DoorDirection.UP);
+                            case '^' -> cell.setDoorDirection(DoorDirection.UP);
 
-                            case '<' ->
-                                    cell.setDoorDirection(DoorDirection.LEFT);
+                            case '<' -> cell.setDoorDirection(DoorDirection.LEFT);
 
-                            case 'v' ->
-                                    cell.setDoorDirection(DoorDirection.DOWN);
+                            case 'v' -> cell.setDoorDirection(DoorDirection.DOWN);
 
-                            case '>' ->
-                                    cell.setDoorDirection(DoorDirection.RIGHT);
+                            case '>' -> cell.setDoorDirection(DoorDirection.RIGHT);
 
-                            default ->
-                                    cell.setSecretPassage(
-                                            cells[i].charAt(1));
+                            default -> cell.setSecretPassage(
+                                    cells[i].charAt(1));
                         }
                     }
 
@@ -414,9 +397,7 @@ public class Board {
 
         availableDeck = new Card[21];
 
-        for (int i = 0; i < peopleCards.length; i++) {
-            availableDeck[i] = peopleCards[i];
-        }
+        System.arraycopy(peopleCards, 0, availableDeck, 0, peopleCards.length);
 
         for (int i = 0; i < weaponCards.length; i++) {
             availableDeck[i + weaponCards.length + 1] =

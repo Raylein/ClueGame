@@ -1,22 +1,22 @@
-
 package clueGame.screen;
 
-import clueGame.*;
+import clueGame.Board;
+import clueGame.BoardCell;
+import clueGame.HumanPlayer;
+import clueGame.Player;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Random;
 
 public class BoardGUI extends JPanel {
 
+    private static final Random RANDOM = new Random();
     private GameControlPanel controlPanel;
-
-    public void setControlPanel(GameControlPanel controlPanel) {
-        this.controlPanel = controlPanel;
-    }
-    private Board board;
+    private final Board board;
 
     private int currentPlayerIndex = 0;
     private int currentRoll = 0;
@@ -24,8 +24,6 @@ public class BoardGUI extends JPanel {
     private boolean waitingForHumanMove = false;
     private boolean gameStarted = false;
     private boolean humanMoveComplete = false;
-
-    private static final Random RANDOM = new Random();
 
     public BoardGUI(Board board) {
 
@@ -38,6 +36,10 @@ public class BoardGUI extends JPanel {
                 handleBoardClick(e.getX(), e.getY());
             }
         });
+    }
+
+    public void setControlPanel(GameControlPanel controlPanel) {
+        this.controlPanel = controlPanel;
     }
 
     // Drawing the board

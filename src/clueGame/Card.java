@@ -4,16 +4,16 @@ public class Card {
     private String cardName;
     private CardType type;
 
-    public Card(String cardName, CardType type){
+    public Card(String cardName, CardType type) {
         this.cardName = cardName;
         this.type = type;
     }
 
     @Override
-    public boolean equals (Object o){
-       if (this == o){
-           return true;
-       }
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
         if (!(o instanceof Card)) {
             return false;
         }
@@ -30,7 +30,7 @@ public class Card {
         return cardName;
     }
 
-    public CardType getType(){
+    public CardType getType() {
         return type;
     }
 }
