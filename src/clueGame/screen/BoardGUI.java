@@ -123,10 +123,14 @@ public class BoardGUI extends JPanel {
         currentRoll = RANDOM.nextInt(6) + 1;
 
         board.updateOccupancy();
-        board.calcTargets(
-                currentPlayer.getCurrentCell(),
-                currentRoll);
 
+        BoardCell start = currentPlayer.getCurrentCell();
+        if (start.getIsRoom() && start.getRoom() != null
+                && start.getRoom().getCenterCell() != null) {
+            start = start.getRoom().getCenterCell();   // rooms connect only through their center
+        }
+
+        board.calcTargets(start, currentRoll);
         board.clearHighlights();
 
         if (controlPanel != null) {
