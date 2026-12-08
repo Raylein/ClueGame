@@ -95,7 +95,7 @@ public class ComputerAITest {
 
         //All initialized players at the very start are set up to start in Graveyard. This may change later so the test
         //may change later as a result
-        assertEquals(suggestion.getRoom().getCardName(), board.getCell(0, 0).getRoom().getName());
+        assertEquals(suggestion.getRoom().getCardName(), board.getCell(20, 9).getRoom().getName());
     }
 
     @Test

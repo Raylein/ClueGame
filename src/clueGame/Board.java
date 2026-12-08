@@ -232,14 +232,36 @@ public class Board {
                 tempRow++;
             }
 
-            playerCharacter.setCurrentCell(
-                    grid[playerCharacter.getRow()]
-                            [playerCharacter.getColumn()]);
+            // On the custom Mario/Clue board, start everyone at
+            // the center of the Foyer. Other boards keep their
+            // configured starting positions.
+            Room foyer = roomMap.get('F');
+            BoardCell foyerCenter =
+                    (foyer == null) ? null : foyer.getCenterCell();
 
-            for (ComputerPlayer player : nonPlayerCharacters) {
+            if (foyerCenter != null) {
 
-                player.setCurrentCell(
-                        grid[player.getRow()][player.getColumn()]);
+                playerCharacter.setLocation(
+                        foyerCenter.getRow(),
+                        foyerCenter.getColumn());
+
+                for (ComputerPlayer player : nonPlayerCharacters) {
+                    player.setLocation(
+                            foyerCenter.getRow(),
+                            foyerCenter.getColumn());
+                }
+
+            } else {
+
+                playerCharacter.setCurrentCell(
+                        grid[playerCharacter.getRow()]
+                                [playerCharacter.getColumn()]);
+
+                for (ComputerPlayer player : nonPlayerCharacters) {
+                    player.setCurrentCell(
+                            grid[player.getRow()]
+                                    [player.getColumn()]);
+                }
             }
 
         } catch (BadConfigFormatException e) {

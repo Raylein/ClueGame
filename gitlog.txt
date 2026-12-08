@@ -1,135 +1,496 @@
-commit 056a4f30b7796bc1ef1582914205046a3a923a1a
-Author: Raylein <dyerr105@gmail.com>
-Date:   Mon Nov 2 22:55:06 2026 -0600
-
-    LO13A Final commits, done w/ Aiden taking turns
-
-commit 936c0bc2801d80e62aeeb2bc3f0d19511b5371be
-Author: Raylein <dyerr105@gmail.com>
-Date:   Mon Nov 2 13:50:21 2026 -0600
-
-    Made testBadRoomFormat pass
-
-commit c6e0e38376cca34640c3911bb8ea74721bde1269
-Merge: e2e6178 9592be8
-Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
-Date:   Sat Oct 31 01:48:59 2026 +0000
-
-    Merge branch 'main' of https://github.com/Raylein/LO11A
-
-commit e2e61786f2063e916efc713f14832eec2386134c
-Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
-Date:   Sat Oct 31 01:41:59 2026 +0000
-
-    Made tests `BoardAdjTargetTest` and `BoardAdjTargetTest306` pass.
-
-commit 9592be87c5255e2cc0c23c75490c502c6f6721b3
-Author: Raylein <dyerr105@gmail.com>
-Date:   Fri Oct 30 17:42:09 2026 -0600
-
-    FINISHED L013A
-    RAAAAAA
-
-commit 505ada283050724619b034211e24af1446ba4f5b
-Merge: c71521a 8408afb
-Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
-Date:   Fri Oct 30 17:57:28 2026 +0000
-
-    Merge branch 'main' of https://github.com/Raylein/LO11A
-
-commit c71521ad99af0327cbf76ed6af77bdd0b82d52c0
-Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
-Date:   Fri Oct 30 06:00:12 2026 +0000
-
-    Added a BoardAdjTargetTest306.java and BoardAdjTargetTest.java file for testing board adjacencies in the Clue game
-
-commit 0fe74aae94feb6b4c32067bddd172e392cab9e7f
-Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
-Date:   Sat Oct 24 05:37:02 2026 +0000
-
-    Added ClueLayout.csv and ClueSetup.txt files to the repository.
-
-commit 8408afb6e378d4cd8e7c4c44212f6f701a28568f
-Author: Raylein <dyerr105@gmail.com>
-Date:   Fri Oct 23 11:54:50 2026 -0600
-
-    Minor update
-
-commit bae7084fc2d41ad205a2ae45598304f479994af9
-Author: Raylein <dyerr105@gmail.com>
-Date:   Thu Oct 22 20:46:31 2026 -0700
-
-    Made edits to all files to get most of the way through initialization. It's not done, but I'm fairly certain it's 75% done
-
-commit ca94e075241fd16c31882ad1d5117b3c14854841
-Author: Raylein <dyerr105@gmail.com>
-Date:   Thu Oct 22 17:55:41 2026 -0700
-
-    Start of LO13A
-
-commit 278071f5244ae229c3d88b947abaefa9c04ea4a1
-Author: Raylein <dyerr105@gmail.com>
-Date:   Sun Oct 18 21:11:01 2026 -0600
-
-    Made working code before finishing the tests. Just reuploading old code.
-
-commit becdc3e60ba3093f887c7ca0c02e234d6ad8253a
-Author: Raylein <dyerr105@gmail.com>
-Date:   Sun Oct 18 21:04:18 2026 -0600
-
-    All tests fail but also are running correctly
-
-commit 5d7c7b3afcdb47174433a37adca1c276e0f93069
-Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
-Date:   Wed Oct 14 23:29:00 2026 +0000
-
-    Added the final half of the tests in the BoardTestsExp.java file.
-
-commit c048668fc1006a91e5956c53714dbf34e682355a
-Author: Raylein <dyerr105@gmail.com>
-Date:   Wed Oct 14 16:55:55 2026 -0600
-
-    Made tests fore asserting if the AdjList is >=0, therefore existing
-
-commit e3cfa6c2504b359decf5a81a27e150edd9fe4116
-Merge: b61795f a30d5cf
-Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
-Date:   Wed Oct 14 18:53:28 2026 +0000
-
-    Merge branch 'main' of https://github.com/Raylein/LO11A
-
-commit b61795fc86d0a5e2589ddabc4065319340ae734d
-Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
-Date:   Wed Oct 14 18:48:06 2026 +0000
-
-    Added code for the TestBoardCell class, still need t add the setters and getters for the room and occupied variables.
-
-commit a30d5cf6be52c0e9412004c08bef3aec01126734
-Author: Raylein <dyerr105@gmail.com>
-Date:   Wed Oct 14 12:44:38 2026 -0600
-
-    Made TestBoard to function for tests
-
-commit e67d559568e80b3cc15ff9949bf73cebc36129a2
-Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
-Date:   Wed Oct 14 18:38:42 2026 +0000
-
-    Commit to fix issues with the codespace.
-
-commit 82f377c2ba15f8fb0cf22ce4918284e44171b9a9
-Author: Raylein <dyerr105@gmail.com>
-Date:   Wed Oct 14 12:31:21 2026 -0600
-
-    Moved Files around and changed one of them
-
-commit 659d851fa3711c06be561a89835e37e603c32efe
-Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
-Date:   Wed Oct 14 18:24:38 2026 +0000
-
-    Added the classs files to be edited later on to complete the assignment.
-
-commit 442b41dc848259844a4edb683367f2d67cebe550
-Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
-Date:   Mon Oct 12 14:48:46 2026 -0600
-
-    Initial commit
+* commit 26cbb2984eb9656ce719f0c4b6d5e50245dd3076
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Dec 4 20:06:22 2026 -0700
+| 
+|     Reformatted code for better spacing and better imports. Basically made it look prettier
+| 
+* commit a123368493d7c17e07bad3164bef77fd37a72c23
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Fri Dec 4 19:58:53 2026 -0700
+| 
+|     Added comments and worked on getting the players to move on the board.
+| 
+* commit ec04ad4c6a5e00c40631a933f8a9cc9314bbccc2
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Wed Dec 2 17:25:38 2026 -0700
+| 
+|     Managed to get all the tests to pass finally
+| 
+* commit 4aec5c91aefdd04174840a4009d15afa04663613
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Wed Dec 2 12:01:40 2026 -0700
+| 
+|     Separated the board into front end and back end and went back to fix up some failing tests after I had to update the setup file
+| 
+* commit 147fb8451ed5abc5f8df4d1da9d791da58c4cc7d
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Mon Nov 30 12:06:21 2026 -0700
+| 
+|     Changed the layout a little and made non-enterable squares obvious
+| 
+* commit b70d2e0bb44001165df155405ed7a7156fbe112f
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Mon Nov 23 21:21:57 2026 -0700
+| 
+|     LO20 should be finished and LO21 has been started
+| 
+* commit 48a6977c97abca8818034ed11698494cbdd96b58
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Mon Nov 23 17:31:12 2026 -0700
+| 
+|     Added changes to BoardCell, GameControlPanel, and Board files. Added ClueGame for the game panel.
+|   
+*   commit 736897fb3502e5d2d374f1305abd3a2600d2f93c
+|\  Merge: 9d16b84 69b54b3
+| | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | Date:   Mon Nov 23 12:20:55 2026 -0700
+| | 
+| |     Merge remote-tracking branch 'origin/main'
+| | 
+| * commit 69b54b3c4e7c5ac4beb9e812145721ccadd7341a
+| | Author: Raylein <dyerr105@gmail.com>
+| | Date:   Mon Nov 23 12:16:59 2026 -0700
+| | 
+| |     Made some minor edits to the file system so the visuals are in their own files. Also edited the purple color to actually be purple in the ClueCardPanel
+| | 
+* | commit 9d16b84403ad68a443bb64fa4538ebba6d02b0c6
+|/  Author: Raylein <dyerr105@gmail.com>
+|   Date:   Mon Nov 23 12:16:59 2026 -0700
+|   
+|       Made some minor edits to the file system so the visuals are in their own files. Also edited the purple color to actually be purple in the ClueCardPanel
+| 
+* commit 9a2688698914a5fccf2229737c4e03b9c5ab767c
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 20 15:49:39 2026 -0700
+| 
+|     Made edits and changes to account for the color changing factor of shown cards in the seen vs unseen debate
+| 
+* commit 9d8e556d9225e34b86531c4474919ab78132b3a5
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Fri Nov 20 12:02:38 2026 -0700
+| 
+|     fixed commits ub IDE
+| 
+* commit 13cf0fed9d82997a447b80c97b7ed6c3233b7bc2
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Thu Nov 19 16:35:00 2026 -0700
+| 
+|     Completed the tests and fixed errors that caused some of them to fail initially in other classes.
+| 
+* commit 450928b408d42d5388f07a66160a34f73bb2a7d8
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Mon Nov 16 21:33:57 2026 -0700
+| 
+|     Added a new class for the Card UI Panel that needs to be completed.
+| 
+* commit cf8a857c049db31e8ec55e8f7b56c1008a156aa8
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Mon Nov 16 20:14:11 2026 -0700
+| 
+|     Added some tests to GameSolutionTest.java, along with edits to GameControlPanel.java.
+| 
+* commit 7bdb08fee930899c07814a59175a51a49f55e6e8
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Mon Nov 16 20:14:06 2026 -0700
+| 
+|     Added some tests to GameSolutionTest.java, along with edits to GameControlPanel.java.
+| 
+* commit 80dfe6df4afdf26350e3f5346391a5ab04edcdd5
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Sun Nov 15 18:25:26 2026 -0700
+| 
+|     Made the bottom frame but did not make them changeable just yet
+| 
+* commit 7b02dbd0961d417987ef3e2d6721993da4aec575
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 13 17:40:29 2026 -0700
+| 
+|     The rest of Computer AI tests have been made. Had to make some modifications to computerPlayer due to said tests.
+| 
+* commit ef1c92080d88a9a5055c53fbc563d8f170610167
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 13 16:54:10 2026 -0700
+| 
+|     Tested the selecting targets and fixed a few things and made edits to the Computer AI as needed.
+| 
+* commit 6a31aa3084c466523f020e7e2d8ee6457f679579
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 13 12:48:46 2026 -0700
+| 
+|     Fixed minor setup bug where it kept loading more players at every initialization
+| 
+* commit c6ffe468d86f2b24d5d816e90ae2535f0b60f39e
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 13 12:41:53 2026 -0700
+| 
+|     Finished ComputerPlayer code, time to test it
+| 
+* commit 84be2b7434ecb5e9a5b6d85af4e21b8accadea29
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Mon Nov 9 22:52:30 2026 -0700
+| 
+|     Added tests for GameSoltuion.java
+| 
+* commit a222284130a868c229ff2c51017c1a578126cc62
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Mon Nov 9 20:30:09 2026 -0700
+| 
+|     Added some of the fucntions needed for LO17A
+| 
+* commit b87a1efe1b8f649260c33845e8720bea6bc6b43a
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Mon Nov 9 20:30:04 2026 -0700
+| 
+|     Added some of the fucntions needed for LO17A
+| 
+* commit dc5621e93ebb2569de5b184e17106f101335b8dd
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Fri Nov 6 20:32:15 2026 -0700
+| 
+|     Added the final test in the GameSetupTests file along with a deal function and finishing the solution class.
+| 
+* commit 241a790b37bb5053d33d4e0abb2330589152a59a
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 6 17:33:08 2026 -0700
+| 
+|     All tests previously made are up and running. With notes made on what happens when doing the fiveComputers tests
+| 
+* commit d5f931fe137e036b42f9f9cfe2a9ce6863e61719
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 6 17:32:59 2026 -0700
+| 
+|     All tests previously made are up and running. With notes made on what happens when doing the fiveComputers tests
+| 
+* commit f2e092d68fe105c27652f369aefdad9ad7a847cf
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 6 17:14:56 2026 -0700
+| 
+|     Assert a deck is made and that all the cards are made in order (not yet shuffled. May come later, who knows)
+| 
+* commit 25ef137bd595d5896dc1664c199ef2e2c9eb6c8a
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 6 17:04:24 2026 -0700
+| 
+|     Assert five Computers exist and that the player character is Luigi (This is subject to change, this is just to ensure that the player character is who we say it is)
+| 
+* commit 174725cee74ebcd4f57790f6560c78dbb015bc2a
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 6 16:57:15 2026 -0700
+| 
+|     Asserting that people are initiated and not null in locations
+| 
+* commit d29a0532fd89fc055c7aefd24eda55a19650a289
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 6 16:49:54 2026 -0700
+| 
+|     Checked that the room cards exist and that they're all where they should be
+| 
+* commit 9d486c6052a29d2d6a7a9fd4175c1d86980698b9
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 6 16:42:54 2026 -0700
+| 
+|     Checked that the weapon cards exist and that they're all where they should be
+| 
+* commit eb494226565735621b6c182f324f0dd198ec669f
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 6 16:39:33 2026 -0700
+| 
+|     Checked that the people cards exist and that they're all where they should be
+| 
+* commit 53b4181fb107df29cb18c7ff7c97eb42b5181a3d
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 6 12:35:19 2026 -0700
+| 
+|     Changed the setup txt file to have Weapons
+| 
+* commit 3dc6a5983b40003694b1605b054f0b71c614f966
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Fri Nov 6 12:30:10 2026 -0700
+| 
+|     Added comments for what is wanted for the tests
+|   
+*   commit 237d8c64437739302e6b893c6d6e3951ab48949b
+|\  Merge: 5e57d10 3cfcb8c
+| | Author: Raylein <dyerr105@gmail.com>
+| | Date:   Fri Nov 6 12:28:26 2026 -0700
+| | 
+| |     Merge remote-tracking branch 'origin/main'
+| |     
+| |     # Conflicts:
+| |     #       Tests/GameSetupTests.java
+| | 
+| * commit 3cfcb8c823f0555cbe46ba661656d44cd56272ce
+| | Author: Raylein <dyerr105@gmail.com>
+| | Date:   Fri Nov 6 12:16:36 2026 -0700
+| | 
+| |     Made player files, test file, edited the clue setup file, and added players to the txt file and initialization
+| | 
+* | commit 5e57d107ffa5a870a33eb87f3c6235b70b49e054
+| | Author: Raylein <dyerr105@gmail.com>
+| | Date:   Fri Nov 6 12:27:28 2026 -0700
+| | 
+| |     Added comments for what is wanted for the tests
+| | 
+* | commit eabe3b623d663533361b34d7c2f0098b1ed3faa4
+|/  Author: Raylein <dyerr105@gmail.com>
+|   Date:   Fri Nov 6 12:16:36 2026 -0700
+|   
+|       Added comments for what is wanted for the tests
+|   
+*   commit 12cebd5639e35af6ac2effd341b676da301aa05f
+|\  Merge: 8d41606 24e1249
+| | Author: Raylein <dyerr105@gmail.com>
+| | Date:   Fri Nov 6 10:58:45 2026 -0700
+| | 
+| |     Merge remote-tracking branch 'origin/main'
+| |     
+| |     # Conflicts:
+| |     #       out/production/ClueGame/clueGame/Board.class
+| |     #       out/production/ClueGame/clueGame/BoardCell.class
+| |     #       out/production/ClueGame/clueGame/Room.class
+| |     #       out/test/ClueGame/clueGame/ExceptionTests306.class
+| |     #       out/test/ClueGame/clueGame/FileInitTests.class
+| |   
+| *   commit 24e1249a10726445a12d0db1efebe36cf4c7cb9c
+| |\  Merge: 13a5a5f 4de691d
+| | | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | | Date:   Thu Nov 5 15:38:16 2026 -0700
+| | | 
+| | |     Merge remote-tracking branch 'origin/main'
+| | |   
+| | *   commit 4de691db5f7f930748c1ed2be57f84c466da6c0d
+| | |\  Merge: 10ed69a c4075c5
+| | | | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | | | Date:   Wed Nov 4 18:07:05 2026 -0700
+| | | | 
+| | | |     Merge remote-tracking branch 'origin/main'
+| | | | 
+| * | | commit 13a5a5fa457084eff872f674e2aca253fb1e3425
+| | | | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | | | Date:   Thu Nov 5 15:37:06 2026 -0700
+| | | | 
+| | | |     Merge remote-tracking branch 'origin/main'
+| | | |     Finished BoardAdjTargetTest
+| | | |   
+| * | |   commit 469278bade05c08d9a8f80c9ea24c4678771f3c1
+| |\ \ \  Merge: 10ed69a c4075c5
+| | |/ /  Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| |/| /   Date:   Wed Nov 4 18:07:05 2026 -0700
+| | |/    
+| | |         Merge remote-tracking branch 'origin/main'
+| | |   
+| | *   commit c4075c5029dbc4d6af03559fbdbee7d1323b3dfa
+| | |\  Merge: cd3c3f0 dc4a505
+| | | | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | | | Date:   Wed Nov 4 17:10:29 2026 -0700
+| | | | 
+| | | |     Merge remote-tracking branch 'origin/main'
+| | | |     
+| | | |     # Conflicts:
+| | | |     #       src/clueGame/Board.java
+| | | | 
+| * | | commit 10ed69a0418452043cb84786beefa60efc0f2ec6
+| | | | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | | | Date:   Wed Nov 4 18:06:52 2026 -0700
+| | | | 
+| | | |     Merge remote-tracking branch 'origin/main'
+| | | |     
+| | | |     # Conflicts:
+| | | |     #       src/clueGame/Board.java
+| | | |     
+| | | |     Added the rest of the tests for BoardAdjTargetTest along with comments explaining what it does.
+| | | | 
+| * | | commit dc3671791b7d245b76a4ebfc8b3efcd57669099a
+| | | | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | | | Date:   Wed Nov 4 18:06:42 2026 -0700
+| | | | 
+| | | |     Merge remote-tracking branch 'origin/main'
+| | | |     
+| | | |     # Conflicts:
+| | | |     #       src/clueGame/Board.java
+| | | |     
+| | | |     Added the rest of the tests for BoardAdjTargetTest along with comments explaining what it does.
+| | | |   
+| * | |   commit b27855425c847d8fc4dfa644e813d573720be23f
+| |\ \ \  Merge: cd3c3f0 dc4a505
+| | |/ /  Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| |/| /   Date:   Wed Nov 4 17:10:29 2026 -0700
+| | |/    
+| | |         Merge remote-tracking branch 'origin/main'
+| | |         
+| | |         # Conflicts:
+| | |         #       src/clueGame/Board.java
+| | |         
+| | |         Added the rest of the tests for BoardAdjTargetTest along with comments explaining what it does.
+| | | 
+| * | commit cd3c3f02ca4500d948fef7ca4caf945b51e99f45
+| | | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | | Date:   Wed Nov 4 17:09:10 2026 -0700
+| | | 
+| | |     Fixed errors in BoardAdjTargetTest and BoardAdjTargetTest306, along with adding comments.
+| | | 
+* | | commit 8d416060082c1201e9c4e00b1faa20a71075fe22
+| |/  Author: Raylein <dyerr105@gmail.com>
+|/|   Date:   Fri Nov 6 10:57:15 2026 -0700
+| |   
+| |       Imports Optimized
+| | 
+* | commit dc4a505448787c01263cfd734a76e6a6293e88fe
+| | Author: Raylein <dyerr105@gmail.com>
+| | Date:   Wed Nov 4 12:34:23 2026 -0700
+| | 
+| |     Fixed initializations to take less space
+| | 
+* | commit 2803835785b4c306c1e65807b3419788dceab187
+|/  Author: Raylein <dyerr105@gmail.com>
+|   Date:   Wed Nov 4 12:32:05 2026 -0700
+|   
+|       Did a bunch of reformating adding and romoving whitespace as needed
+| 
+* commit 41badde61b779a495aeedccc6c42a870b8302e92
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Wed Nov 4 12:15:16 2026 -0700
+| 
+|     Fixed board initialization in AdjTargetTest.java
+| 
+* commit 0369066211a3c1e91370913f70dae1eeaa556341
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Mon Nov 2 23:11:34 2026 -0600
+| 
+|     LO13A Final commits, done w/ Aiden taking turns
+| 
+* commit 056a4f30b7796bc1ef1582914205046a3a923a1a
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Mon Nov 2 22:55:06 2026 -0600
+| 
+|     LO13A Final commits, done w/ Aiden taking turns
+| 
+* commit 936c0bc2801d80e62aeeb2bc3f0d19511b5371be
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Mon Nov 2 13:50:21 2026 -0600
+| 
+|     Made testBadRoomFormat pass
+|   
+*   commit c6e0e38376cca34640c3911bb8ea74721bde1269
+|\  Merge: e2e6178 9592be8
+| | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | Date:   Sat Oct 31 01:48:59 2026 +0000
+| | 
+| |     Merge branch 'main' of https://github.com/Raylein/LO11A
+| | 
+| * commit 9592be87c5255e2cc0c23c75490c502c6f6721b3
+| | Author: Raylein <dyerr105@gmail.com>
+| | Date:   Fri Oct 30 17:42:09 2026 -0600
+| | 
+| |     FINISHED L013A
+| |     RAAAAAA
+| | 
+* | commit e2e61786f2063e916efc713f14832eec2386134c
+|/  Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+|   Date:   Sat Oct 31 01:41:59 2026 +0000
+|   
+|       Made tests `BoardAdjTargetTest` and `BoardAdjTargetTest306` pass.
+|   
+*   commit 505ada283050724619b034211e24af1446ba4f5b
+|\  Merge: c71521a 8408afb
+| | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | Date:   Fri Oct 30 17:57:28 2026 +0000
+| | 
+| |     Merge branch 'main' of https://github.com/Raylein/LO11A
+| | 
+| * commit 8408afb6e378d4cd8e7c4c44212f6f701a28568f
+| | Author: Raylein <dyerr105@gmail.com>
+| | Date:   Fri Oct 23 11:54:50 2026 -0600
+| | 
+| |     Minor update
+| | 
+| * commit bae7084fc2d41ad205a2ae45598304f479994af9
+| | Author: Raylein <dyerr105@gmail.com>
+| | Date:   Thu Oct 22 20:46:31 2026 -0700
+| | 
+| |     Made edits to all files to get most of the way through initialization. It's not done, but I'm fairly certain it's 75% done
+| | 
+* | commit c71521ad99af0327cbf76ed6af77bdd0b82d52c0
+| | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | Date:   Fri Oct 30 06:00:12 2026 +0000
+| | 
+| |     Added a BoardAdjTargetTest306.java and BoardAdjTargetTest.java file for testing board adjacencies in the Clue game
+| | 
+* | commit 0fe74aae94feb6b4c32067bddd172e392cab9e7f
+|/  Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+|   Date:   Sat Oct 24 05:37:02 2026 +0000
+|   
+|       Added ClueLayout.csv and ClueSetup.txt files to the repository.
+| 
+* commit ca94e075241fd16c31882ad1d5117b3c14854841
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Thu Oct 22 17:55:41 2026 -0700
+| 
+|     Start of LO13A
+| 
+* commit 278071f5244ae229c3d88b947abaefa9c04ea4a1
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Sun Oct 18 21:11:01 2026 -0600
+| 
+|     Made working code before finishing the tests. Just reuploading old code.
+| 
+* commit becdc3e60ba3093f887c7ca0c02e234d6ad8253a
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Sun Oct 18 21:04:18 2026 -0600
+| 
+|     All tests fail but also are running correctly
+| 
+* commit 5d7c7b3afcdb47174433a37adca1c276e0f93069
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Wed Oct 14 23:29:00 2026 +0000
+| 
+|     Added the final half of the tests in the BoardTestsExp.java file.
+| 
+* commit c048668fc1006a91e5956c53714dbf34e682355a
+| Author: Raylein <dyerr105@gmail.com>
+| Date:   Wed Oct 14 16:55:55 2026 -0600
+| 
+|     Made tests fore asserting if the AdjList is >=0, therefore existing
+|   
+*   commit e3cfa6c2504b359decf5a81a27e150edd9fe4116
+|\  Merge: b61795f a30d5cf
+| | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | Date:   Wed Oct 14 18:53:28 2026 +0000
+| | 
+| |     Merge branch 'main' of https://github.com/Raylein/LO11A
+| | 
+| * commit a30d5cf6be52c0e9412004c08bef3aec01126734
+| | Author: Raylein <dyerr105@gmail.com>
+| | Date:   Wed Oct 14 12:44:38 2026 -0600
+| | 
+| |     Made TestBoard to function for tests
+| | 
+| * commit 82f377c2ba15f8fb0cf22ce4918284e44171b9a9
+| | Author: Raylein <dyerr105@gmail.com>
+| | Date:   Wed Oct 14 12:31:21 2026 -0600
+| | 
+| |     Moved Files around and changed one of them
+| | 
+* | commit b61795fc86d0a5e2589ddabc4065319340ae734d
+| | Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| | Date:   Wed Oct 14 18:48:06 2026 +0000
+| | 
+| |     Added code for the TestBoardCell class, still need t add the setters and getters for the room and occupied variables.
+| | 
+* | commit e67d559568e80b3cc15ff9949bf73cebc36129a2
+|/  Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+|   Date:   Wed Oct 14 18:38:42 2026 +0000
+|   
+|       Commit to fix issues with the codespace.
+| 
+* commit 659d851fa3711c06be561a89835e37e603c32efe
+| Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+| Date:   Wed Oct 14 18:24:38 2026 +0000
+| 
+|     Added the classs files to be edited later on to complete the assignment.
+| 
+* commit 442b41dc848259844a4edb683367f2d67cebe550
+  Author: aidenmurphy-a11y <aiden_murphy@mines.edu>
+  Date:   Mon Oct 12 14:48:46 2026 -0600
+  
+      Initial commit

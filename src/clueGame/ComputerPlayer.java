@@ -40,20 +40,26 @@ public class ComputerPlayer extends Player {
 
     public BoardCell selectTarget(BoardCell[] targets, Card[] roomDeck) {
 
+        if (targets == null || targets.length == 0) {
+            return null;
+        }
+
         List<BoardCell> unseenRooms = new ArrayList<>();
 
-        // Find unseen rooms among the targets
+        // Find rooms among the available targets that have not been seen.
         for (BoardCell target : targets) {
 
-            if (!target.getIsRoom()) {
+            if (target == null || !target.getIsRoom()
+                    || target.getRoom() == null) {
                 continue;
             }
 
             boolean alreadySeen = false;
 
             for (Card card : seen) {
-                if (card.getType() == CardType.ROOM &&
-                        card.getCardName().equals(target.getRoom().getName())) {
+                if (card.getType() == CardType.ROOM
+                        && card.getCardName().equals(
+                        target.getRoom().getName())) {
                     alreadySeen = true;
                     break;
                 }
@@ -64,33 +70,34 @@ public class ComputerPlayer extends Player {
             }
         }
 
-        // If unseen rooms exist, randomly select one
+        // Prefer an unseen room if one is available.
         if (!unseenRooms.isEmpty()) {
             return unseenRooms.get(
                     new Random().nextInt(unseenRooms.size()));
         }
 
-        // Check current room only if currentCell exists
-        if (currentCell != null && currentCell.getIsRoom()) {
+        // Only stay in the current room if it is actually a valid target.
+        if (currentCell != null
+                && currentCell.getIsRoom()
+                && Arrays.asList(targets).contains(currentCell)) {
 
             boolean currentRoomSeen = false;
 
             for (Card card : seen) {
-                if (card.getType() == CardType.ROOM &&
-                        card.getCardName().equals(
-                                currentCell.getRoom().getName())) {
+                if (card.getType() == CardType.ROOM
+                        && card.getCardName().equals(
+                        currentCell.getRoom().getName())) {
                     currentRoomSeen = true;
                     break;
                 }
             }
 
-            // Stay in current room if it hasn't been seen
             if (!currentRoomSeen) {
                 return currentCell;
             }
         }
 
-        // Otherwise randomly select from all targets
+        // If there are no unseen rooms, choose from the supplied targets.
         return targets[new Random().nextInt(targets.length)];
     }
 }

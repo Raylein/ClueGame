@@ -99,15 +99,50 @@ public abstract class Player {
 
     //Draws the current location of all the players at the current time on the board.
     public void draw(Graphics g, int cellWidth, int cellHeight) {
+
         if (currentCell == null) {
             return;
         }
 
+        Board board = Board.getInstance();
+
+        // Find all players occupying the same cell.
+        List<Player> playersInCell = new ArrayList<>();
+
+        for (Player player : board.getPlayers()) {
+            if (player.getCurrentCell() != null
+                    && player.getCurrentCell().getRow() == currentCell.getRow()
+                    && player.getCurrentCell().getColumn() == currentCell.getColumn()) {
+
+                playersInCell.add(player);
+            }
+        }
+
+        int index = playersInCell.indexOf(this);
+
+        if (index < 0) {
+            return;
+        }
+
+        // Arrange overlapping players in a small grid.
+        int columns = 2;
+        int rows = (playersInCell.size() + columns - 1) / columns;
+
+        int diameter = Math.min(
+                (cellWidth - 4) / columns,
+                (cellHeight - 4) / rows
+        );
+
+        diameter = Math.max(diameter, 2);
+
         int x = currentCell.getColumn() * cellWidth;
         int y = currentCell.getRow() * cellHeight;
 
+        int playerX = x + (index % columns) * diameter + 2;
+        int playerY = y + (index / columns) * diameter + 2;
+
         g.setColor(getPlayerColor());
-        g.fillOval(x + 2, y + 2, cellWidth - 4, cellHeight - 4);
+        g.fillOval(playerX, playerY, diameter, diameter);
     }
 
     private Color getPlayerColor() {

@@ -2,14 +2,17 @@ package clueGame.screen;
 
 import clueGame.Board;
 import clueGame.BoardCell;
+import clueGame.Card;
+import clueGame.ComputerPlayer;
 import clueGame.HumanPlayer;
 import clueGame.Player;
+import clueGame.Room;
+import clueGame.Solution;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.util.ArrayList;
 import java.util.Random;
 
 public class BoardGUI extends JPanel {
@@ -155,17 +158,23 @@ public class BoardGUI extends JPanel {
             waitingForHumanMove = false;
             humanMoveComplete = true;
 
-            // Computer chooses a legal move
+            // Computer takes its turn automatically
             if (!board.getTargets().isEmpty()) {
 
-                java.util.List<BoardCell> possibleMoves =
-                        new ArrayList<>(board.getTargets());
+                ComputerPlayer computer = (ComputerPlayer) currentPlayer;
+
+                BoardCell[] targets =
+                        board.getTargets().toArray(new BoardCell[0]);
 
                 BoardCell destination =
-                        possibleMoves.get(
-                                RANDOM.nextInt(possibleMoves.size()));
+                        computer.selectTarget(targets, board.getRoomCards());
 
                 movePlayer(currentPlayer, destination);
+
+                // Make a suggestion if the computer enters a room
+                if (destination.getIsRoom() && destination.getRoom() != null) {
+                    makeComputerSuggestion(computer);
+                }
             }
         }
 
@@ -183,6 +192,195 @@ public class BoardGUI extends JPanel {
         board.updateOccupancy();
 
         repaint();
+    }
+
+    // Creates and handles a human player's suggestion.
+    private void makeHumanSuggestion(Player human) {
+
+        String[] people = new String[board.getPeopleCards().length];
+
+        for (int i = 0; i < people.length; i++) {
+            people[i] = board.getPeopleCards()[i].getCardName();
+        }
+
+        String[] weapons = new String[board.getWeaponCards().length];
+
+        for (int i = 0; i < weapons.length; i++) {
+            weapons[i] = board.getWeaponCards()[i].getCardName();
+        }
+
+        String personChoice = (String) JOptionPane.showInputDialog(
+                this,
+                "Choose the person:",
+                "Make a Suggestion",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                people,
+                people[0]);
+
+        if (personChoice == null) {
+            return;
+        }
+
+        String weaponChoice = (String) JOptionPane.showInputDialog(
+                this,
+                "Choose the weapon:",
+                "Make a Suggestion",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                weapons,
+                weapons[0]);
+
+        if (weaponChoice == null) {
+            return;
+        }
+
+        Card personCard = null;
+        Card weaponCard = null;
+
+        for (Card card : board.getPeopleCards()) {
+            if (card.getCardName().equals(personChoice)) {
+                personCard = card;
+                break;
+            }
+        }
+
+        for (Card card : board.getWeaponCards()) {
+            if (card.getCardName().equals(weaponChoice)) {
+                weaponCard = card;
+                break;
+            }
+        }
+
+        BoardCell currentCell = board.getCell(
+                human.getRow(),
+                human.getColumn());
+
+        Card roomCard = null;
+
+        if (currentCell.getRoom() != null) {
+            String roomName = currentCell.getRoom().getName();
+
+            for (Card card : board.getRoomCards()) {
+                if (card.getCardName().equals(roomName)) {
+                    roomCard = card;
+                    break;
+                }
+            }
+        }
+
+        if (personCard != null && weaponCard != null && roomCard != null) {
+            Solution suggestion = new Solution(
+                    personCard,
+                    roomCard,
+                    weaponCard);
+            moveSuggestedPerson(suggestion);
+            showSuggestionResult(suggestion, human);
+        }
+    }
+
+    // Creates and handles a computer player's suggestion.
+    private void makeComputerSuggestion(ComputerPlayer computer) {
+
+        Solution suggestion = computer.createSuggestion(
+                board.getPeopleCards(),
+                board.getRoomCards(),
+                board.getWeaponCards());
+
+        moveSuggestedPerson(suggestion);
+
+        showSuggestionResult(suggestion, computer);
+    }
+
+
+    // Moves the suggested person into the suggested room.
+    private void moveSuggestedPerson(Solution suggestion) {
+
+        String suggestedPerson =
+                suggestion.getPerson().getCardName();
+
+        String suggestedRoom =
+                suggestion.getRoom().getCardName();
+
+        Player personToMove = null;
+
+        for (Player player : board.getPlayers()) {
+            if (player.getName().equals(suggestedPerson)) {
+                personToMove = player;
+                break;
+            }
+        }
+
+        Room room = null;
+
+        for (int row = 0; row < board.getNumRows() && room == null; row++) {
+            for (int col = 0; col < board.getNumColumns(); col++) {
+
+                BoardCell cell = board.getCell(row, col);
+
+                if (cell.getRoom() != null
+                        && cell.getRoom().getName().equals(suggestedRoom)) {
+
+                    room = cell.getRoom();
+                    break;
+                }
+            }
+        }
+
+        if (personToMove != null && room != null
+                && room.getCenterCell() != null) {
+
+            BoardCell center = room.getCenterCell();
+
+            personToMove.setLocation(
+                    center.getRow(),
+                    center.getColumn());
+
+            board.updateOccupancy();
+        }
+    }
+
+
+    // Resolves the suggestion and displays its result.
+    private void showSuggestionResult(Solution suggestion, Player suggester) {
+
+        String guess =
+                suggestion.getPerson().getCardName()
+                        + ", " + suggestion.getRoom().getCardName()
+                        + ", " + suggestion.getWeapon().getCardName();
+
+        if (controlPanel != null) {
+            controlPanel.setGuess(guess);
+        }
+
+        Card shownCard = board.handleSuggestion(suggestion, suggester);
+
+        String result;
+
+        if (shownCard == null) {
+
+            result = "No new clue";
+
+        } else {
+
+            String disprovingPlayer = "another player";
+
+            for (Player player : board.getPlayers()) {
+
+                if (player != suggester
+                        && player.getHand().contains(shownCard)) {
+
+                    disprovingPlayer = player.getName();
+                    break;
+                }
+            }
+
+            result = "Suggestion disproved by " + disprovingPlayer;
+        }
+
+        if (controlPanel != null) {
+            controlPanel.setGuessResult(result);
+        }
     }
 
     // Advance turn
@@ -237,10 +435,6 @@ public class BoardGUI extends JPanel {
         }
 
         BoardCell selectedCell = board.getCell(row, column);
-        if (selectedCell.getIsRoom() && selectedCell.getRoom() != null
-                && selectedCell.getRoom().getCenterCell() != null) {
-            selectedCell = selectedCell.getRoom().getCenterCell();
-        }
 
         // Check legal destination
         if (!board.getTargets().contains(selectedCell)) {
@@ -256,6 +450,10 @@ public class BoardGUI extends JPanel {
                 board.getPlayers().get(currentPlayerIndex);
 
         movePlayer(currentPlayer, selectedCell);
+
+        if (selectedCell.getIsRoom() && selectedCell.getRoom() != null) {
+            makeHumanSuggestion(currentPlayer);
+        }
 
         board.clearHighlights();
 
