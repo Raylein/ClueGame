@@ -32,7 +32,9 @@ public class ClueGame extends JFrame {
         controlPanel = new GameControlPanel();
         boardGUI.setControlPanel(controlPanel);
         controlPanel.setNextListener(e -> boardGUI.nextPlayer());
+        controlPanel.setAccusationListener(e -> boardGUI.makeAccusation());
         cardPanel = new ClueCardPanel();
+        boardGUI.setCardPanel(cardPanel);
 
         // Add panels to frame
         add(boardGUI, BorderLayout.CENTER);

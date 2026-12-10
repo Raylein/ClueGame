@@ -28,6 +28,9 @@ public class BoardGUI extends JPanel {
     private boolean gameStarted = false;
     private boolean humanMoveComplete = false;
 
+    private ClueCardPanel cardPanel;
+    private boolean gameOver = false;
+
     public BoardGUI(Board board) {
 
         this.board = board;
@@ -155,13 +158,23 @@ public class BoardGUI extends JPanel {
 
         } else {
 
+            ComputerPlayer computer = (ComputerPlayer) currentPlayer;
             waitingForHumanMove = false;
             humanMoveComplete = true;
 
+            Solution accusation = computer.createAccusation(
+                    board.getPeopleCards(),
+                    board.getRoomCards(),
+                    board.getWeaponCards());
+
+            if (accusation != null) {
+                repaint();
+                resolveAccusation(computer, accusation);
+                return;
+            }
+
             // Computer takes its turn automatically
             if (!board.getTargets().isEmpty()) {
-
-                ComputerPlayer computer = (ComputerPlayer) currentPlayer;
 
                 BoardCell[] targets =
                         board.getTargets().toArray(new BoardCell[0]);
@@ -177,8 +190,6 @@ public class BoardGUI extends JPanel {
                 }
             }
         }
-
-        repaint();
     }
 
     // Move player
@@ -361,6 +372,9 @@ public class BoardGUI extends JPanel {
 
             result = "No new clue";
 
+        } else if (suggester instanceof HumanPlayer) {
+            result = shownCard.getCardName();
+
         } else {
 
             String disprovingPlayer = "another player";
@@ -378,6 +392,10 @@ public class BoardGUI extends JPanel {
             result = "Suggestion disproved by " + disprovingPlayer;
         }
 
+        if (cardPanel != null) {
+            cardPanel.updatePanels(board.getPlayerCharacter());
+        }
+
         if (controlPanel != null) {
             controlPanel.setGuessResult(result);
         }
@@ -386,7 +404,7 @@ public class BoardGUI extends JPanel {
     // Advance turn
     public void nextPlayer() {
 
-        if (!gameStarted) {
+        if (!gameStarted || gameOver) {
             return;
         }
 
@@ -415,7 +433,7 @@ public class BoardGUI extends JPanel {
     // Handle mouse clicks
     private void handleBoardClick(int x, int y) {
 
-        if (!waitingForHumanMove || humanMoveComplete) {
+        if (!waitingForHumanMove || humanMoveComplete|| gameOver) {
             return;
         }
 
@@ -435,6 +453,10 @@ public class BoardGUI extends JPanel {
         }
 
         BoardCell selectedCell = board.getCell(row, column);
+
+        if (selectedCell.getIsRoom() && selectedCell.getRoom() != null  && selectedCell.getRoom().getCenterCell() != null) {
+            selectedCell = selectedCell.getRoom().getCenterCell();
+        }
 
         // Check legal destination
         if (!board.getTargets().contains(selectedCell)) {
@@ -463,8 +485,117 @@ public class BoardGUI extends JPanel {
         repaint();
     }
 
+    public void makeAccusation() {
+
+        if (gameOver) {
+            return;
+        }
+
+        Player current = getCurrentPlayer();
+
+        if (!(current instanceof HumanPlayer)) {
+            JOptionPane.showMessageDialog(this, "It's not your turn!",
+                    "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (!waitingForHumanMove || humanMoveComplete) {
+            JOptionPane.showMessageDialog(this,
+                    "You can only make an accusation at the beginning of your turn.",
+                    "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        JComboBox<String> personBox = new JComboBox<>(names(board.getPeopleCards()));
+        JComboBox<String> roomBox = new JComboBox<>(names(board.getRoomCards()));
+        JComboBox<String> weaponBox = new JComboBox<>(names(board.getWeaponCards()));
+
+        JPanel panel = new JPanel(new GridLayout(0, 2, 5, 5));
+        panel.add(new JLabel("Person:"));
+        panel.add(personBox);
+        panel.add(new JLabel("Room:"));
+        panel.add(roomBox);
+        panel.add(new JLabel("Weapon:"));
+        panel.add(weaponBox);
+
+        int choice = JOptionPane.showConfirmDialog(this, panel,
+                "Make an Accusation", JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE);
+
+        if (choice != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        Card person = findCard(board.getPeopleCards(), (String) personBox.getSelectedItem());
+        Card room = findCard(board.getRoomCards(), (String) roomBox.getSelectedItem());
+        Card weapon = findCard(board.getWeaponCards(), (String) weaponBox.getSelectedItem());
+
+        resolveAccusation(current, new Solution(person, room, weapon));
+    }
+
+    // Shows the accusation and result, then ends the game
+    private void resolveAccusation(Player accuser, Solution accusation) {
+
+        boolean correct = board.checkAccusation(
+                accusation.getPerson(),
+                accusation.getWeapon(),
+                accusation.getRoom());
+
+        String text = accuser.getName() + " accuses:\n"
+                + "Person: " + accusation.getPerson().getCardName() + "\n"
+                + "Room: " + accusation.getRoom().getCardName() + "\n"
+                + "Weapon: " + accusation.getWeapon().getCardName() + "\n\n";
+
+        if (correct) {
+            text += "The accusation is CORRECT. " + accuser.getName() + " wins!";
+        } else {
+            Solution s = board.getSolution();
+            text += "The accusation is INCORRECT. " + accuser.getName() + " loses!\n"
+                    + "Solution: " + s.getPerson().getCardName() + ", "
+                    + s.getRoom().getCardName() + ", "
+                    + s.getWeapon().getCardName();
+        }
+
+        JOptionPane.showMessageDialog(this, text,
+                correct ? "Game Over - Win" : "Game Over - Loss",
+                JOptionPane.INFORMATION_MESSAGE);
+
+        endGame();
+    }
+
+    private void endGame() {
+        gameOver = true;
+        waitingForHumanMove = false;
+        humanMoveComplete = true;
+        board.clearHighlights();
+        if (controlPanel != null) {
+            controlPanel.setControlsEnabled(false);
+        }
+        repaint();
+    }
+
+    private String[] names(Card[] cards) {
+        String[] result = new String[cards.length];
+        for (int i = 0; i < cards.length; i++) {
+            result[i] = cards[i].getCardName();
+        }
+        return result;
+    }
+
+    private Card findCard(Card[] cards, String name) {
+        for (Card c : cards) {
+            if (c.getCardName().equals(name)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
     public int getCurrentRoll() {
         return currentRoll;
+    }
+    public void setCardPanel(ClueCardPanel cardPanel) {
+        this.cardPanel = cardPanel;
     }
 
     public Player getCurrentPlayer() {

@@ -100,4 +100,29 @@ public class ComputerPlayer extends Player {
         // If there are no unseen rooms, choose from the supplied targets.
         return targets[new Random().nextInt(targets.length)];
     }
+
+    // Returns an accusation if exactly one unknown card remains in each category, else null.
+    public Solution createAccusation(Card[] people, Card[] rooms, Card[] weapons) {
+        Card person = onlyUnknown(people);
+        Card room = onlyUnknown(rooms);
+        Card weapon = onlyUnknown(weapons);
+        if (person == null || room == null || weapon == null) {
+            return null;
+        }
+        return new Solution(person, room, weapon);
+    }
+
+    private Card onlyUnknown(Card[] deck) {
+        Card found = null;
+        for (Card c : deck) {
+            if (seen.contains(c) || hand.contains(c)) {
+                continue;
+            }
+            if (found != null) {
+                return null;
+            }
+            found = c;
+        }
+        return found;
+    }
 }

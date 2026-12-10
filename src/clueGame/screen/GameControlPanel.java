@@ -11,6 +11,7 @@ public class GameControlPanel extends JPanel {
     private final JTextField textField3;
     private final JTextField textField4;
     private final JButton nextButton;
+    private final JButton accusationButton;
 
     public GameControlPanel() {
         setLayout(new BorderLayout());
@@ -37,7 +38,7 @@ public class GameControlPanel extends JPanel {
         labelTextPanel.add(textField2, BorderLayout.CENTER);
         panel2.add(labelTextPanel, BorderLayout.NORTH);
 
-        JButton button1 = new JButton("Make Accusation");
+        accusationButton= new JButton("Make Accusation");
         nextButton = new JButton("NEXT!");
 
         JPanel topContents = new JPanel(new BorderLayout());
@@ -48,7 +49,7 @@ public class GameControlPanel extends JPanel {
 
         JPanel buttonPanel = new JPanel(new BorderLayout());
 
-        buttonPanel.add(button1, BorderLayout.WEST);
+        buttonPanel.add(accusationButton, BorderLayout.WEST);
         buttonPanel.add(nextButton, BorderLayout.CENTER);
 
         topContents.add(buttonPanel, BorderLayout.EAST);
@@ -82,6 +83,15 @@ public class GameControlPanel extends JPanel {
         add(mainPanel);
 
         setVisible(true);
+    }
+
+    public void setAccusationListener(java.awt.event.ActionListener listener) {
+        accusationButton.addActionListener(listener);
+    }
+
+    public void setControlsEnabled(boolean enabled) {
+        accusationButton.setEnabled(enabled);
+        nextButton.setEnabled(enabled);
     }
 
     private static Color toColor(String name) {

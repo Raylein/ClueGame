@@ -484,7 +484,7 @@ public class Board {
             Card shown = p.disproveSuggestion(suggestion);
 
             if (shown != null) {
-                suggester.updateSeen(shown);
+                suggester.updateSeen(shown, p);
                 return shown;
             }
         }
