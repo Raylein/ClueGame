@@ -232,6 +232,7 @@ public class BoardGUI extends JPanel {
     }
 
     // Creates and handles a human player's suggestion.
+
     private void makeHumanSuggestion(Player human) {
 
         String[] people = new String[board.getPeopleCards().length];
@@ -246,31 +247,29 @@ public class BoardGUI extends JPanel {
             weapons[i] = board.getWeaponCards()[i].getCardName();
         }
 
-        String personChoice = (String) JOptionPane.showInputDialog(
-                this,
-                "Choose the person:",
-                "Make a Suggestion",
-                JOptionPane.QUESTION_MESSAGE,
-                null,
-                people,
-                people[0]);
+        String personChoice;
+        do {
+            personChoice = (String) JOptionPane.showInputDialog(
+                    this,
+                    "Choose the person:",
+                    "Make a Suggestion",
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    people,
+                    people[0]);
+        } while (personChoice == null);
 
-        if (personChoice == null) {
-            return;
-        }
-
-        String weaponChoice = (String) JOptionPane.showInputDialog(
-                this,
-                "Choose the weapon:",
-                "Make a Suggestion",
-                JOptionPane.QUESTION_MESSAGE,
-                null,
-                weapons,
-                weapons[0]);
-
-        if (weaponChoice == null) {
-            return;
-        }
+        String weaponChoice;
+        do {
+            weaponChoice = (String) JOptionPane.showInputDialog(
+                    this,
+                    "Choose the weapon:",
+                    "Make a Suggestion",
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    weapons,
+                    weapons[0]);
+        } while (weaponChoice == null);
 
         Card personCard = null;
         Card weaponCard = null;
@@ -311,10 +310,12 @@ public class BoardGUI extends JPanel {
                     personCard,
                     roomCard,
                     weaponCard);
+
             moveSuggestedPerson(suggestion);
             showSuggestionResult(suggestion, human);
         }
     }
+
 
     // Creates and handles a computer player's suggestion.
     private void makeComputerSuggestion(ComputerPlayer computer) {
