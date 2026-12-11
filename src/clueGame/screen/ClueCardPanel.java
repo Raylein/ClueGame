@@ -19,7 +19,7 @@ public class ClueCardPanel extends JPanel {
 
     //Start of the card panel used in the actual CLueGame panel.
     public ClueCardPanel() {
-        setLayout(new GridLayout(3, 1));
+        setLayout(new GridLayout(3, 1, 0, 5));
         setBorder(BorderFactory.createTitledBorder("Known Cards"));
 
         peopleInHand = new JPanel();
@@ -38,19 +38,30 @@ public class ClueCardPanel extends JPanel {
     }
 
     // Builds one titled section containing "In Hand:" and "Seen:" areas
+
     private JPanel buildSection(String title, JPanel inHand, JPanel seen) {
         JPanel section = new JPanel(new GridLayout(0, 1));
         section.setBorder(BorderFactory.createTitledBorder(title));
 
         inHand.setLayout(new GridLayout(0, 1));
-        seen.setLayout(new GridLayout(0, 1));
+        seen.setLayout(new BoxLayout(seen, BoxLayout.Y_AXIS));
 
+        JScrollPane seenScroll = new JScrollPane(seen);
+        seenScroll.setVerticalScrollBarPolicy(
+                JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        seenScroll.setHorizontalScrollBarPolicy(
+                JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
+        // Keep the hand area compact.
         section.add(new JLabel("In Hand:"));
         section.add(inHand);
+
         section.add(new JLabel("Seen:"));
-        section.add(seen);
+        section.add(seenScroll);
+
         return section;
     }
+
 
     // Refreshes every area from the given player's hand and seen cards
     public void updatePanels(Player player) {
@@ -138,6 +149,10 @@ public class ClueCardPanel extends JPanel {
     private JTextField makeField(String text) {
         JTextField field = new JTextField(text);
         field.setEditable(false);
+        field.setMaximumSize(new Dimension(Integer.MAX_VALUE,
+                field.getPreferredSize().height));
+        field.setAlignmentX(Component.LEFT_ALIGNMENT);
         return field;
     }
+
 }

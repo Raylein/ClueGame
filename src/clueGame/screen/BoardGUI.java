@@ -119,6 +119,7 @@ public class BoardGUI extends JPanel {
     }
 
     // Start player turn
+
     private void startTurn() {
 
         if (board.getPlayers().isEmpty()) {
@@ -131,15 +132,21 @@ public class BoardGUI extends JPanel {
         currentRoll = RANDOM.nextInt(6) + 1;
 
         board.updateOccupancy();
+        board.clearHighlights();
 
         BoardCell start = currentPlayer.getCurrentCell();
-        if (start.getIsRoom() && start.getRoom() != null
-                && start.getRoom().getCenterCell() != null) {
-            start = start.getRoom().getCenterCell();   // rooms connect only through their center
+
+        if (start == null) {
+            return;
         }
 
+        if (start.getIsRoom() && start.getRoom() != null
+                && start.getRoom().getCenterCell() != null) {
+            start = start.getRoom().getCenterCell();
+        }
+
+        // Calculate movement destinations.
         board.calcTargets(start, currentRoll);
-        board.clearHighlights();
 
         if (controlPanel != null) {
             controlPanel.setTurn(currentPlayer);
@@ -148,17 +155,33 @@ public class BoardGUI extends JPanel {
 
         if (currentPlayer instanceof HumanPlayer) {
 
-            waitingForHumanMove = true;
-            humanMoveComplete = false;
+            // Skip the turn if the human is trapped in a room.
+            if (start.getIsRoom() && board.getTargets().isEmpty()) {
 
-            // Highlight legal moves
-            for (BoardCell cell : board.getTargets()) {
-                cell.setHighlighted(true);
+                waitingForHumanMove = false;
+                humanMoveComplete = true;
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        currentPlayer.getName()
+                                + " is trapped in the room because another player "
+                                + "is blocking the only exit. The turn is skipped."
+                );
+
+            } else {
+
+                waitingForHumanMove = true;
+                humanMoveComplete = false;
+
+                for (BoardCell cell : board.getTargets()) {
+                    cell.setHighlighted(true);
+                }
             }
 
         } else {
 
             ComputerPlayer computer = (ComputerPlayer) currentPlayer;
+
             waitingForHumanMove = false;
             humanMoveComplete = true;
 
@@ -173,7 +196,6 @@ public class BoardGUI extends JPanel {
                 return;
             }
 
-            // Computer takes its turn automatically
             if (!board.getTargets().isEmpty()) {
 
                 BoardCell[] targets =
@@ -184,13 +206,17 @@ public class BoardGUI extends JPanel {
 
                 movePlayer(currentPlayer, destination);
 
-                // Make a suggestion if the computer enters a room
-                if (destination.getIsRoom() && destination.getRoom() != null) {
+                if (destination.getIsRoom()
+                        && destination.getRoom() != null) {
                     makeComputerSuggestion(computer);
                 }
             }
+
         }
+
+        repaint();
     }
+
 
     // Move player
     private void movePlayer(Player player,
@@ -431,19 +457,21 @@ public class BoardGUI extends JPanel {
     }
 
     // Handle mouse clicks
+
     private void handleBoardClick(int x, int y) {
 
-        if (!waitingForHumanMove || humanMoveComplete|| gameOver) {
+        if (!waitingForHumanMove || humanMoveComplete || gameOver) {
             return;
         }
 
         int cellWidth = getWidth() / board.getNumColumns();
         int cellHeight = getHeight() / board.getNumRows();
 
-        if (cellWidth == 0 || cellHeight == 0) {
+        if (cellWidth <= 0 || cellHeight <= 0) {
             return;
         }
 
+        // Use the same cell dimensions as paintComponent().
         int column = x / cellWidth;
         int row = y / cellHeight;
 
@@ -454,17 +482,29 @@ public class BoardGUI extends JPanel {
 
         BoardCell selectedCell = board.getCell(row, column);
 
-        if (selectedCell.getIsRoom() && selectedCell.getRoom() != null  && selectedCell.getRoom().getCenterCell() != null) {
+        // Convert any clicked room tile to its center cell.
+        if (selectedCell.getIsRoom()
+                && selectedCell.getRoom() != null
+                && selectedCell.getRoom().getCenterCell() != null) {
+
             selectedCell = selectedCell.getRoom().getCenterCell();
         }
 
-        // Check legal destination
-        if (!board.getTargets().contains(selectedCell)) {
+        // Check whether the selected cell is a legal target.
+        boolean validDestination = false;
 
+        for (BoardCell target : board.getTargets()) {
+            if (target.getRow() == selectedCell.getRow()
+                    && target.getColumn() == selectedCell.getColumn()) {
+                validDestination = true;
+                break;
+            }
+        }
+
+        if (!validDestination) {
             JOptionPane.showMessageDialog(
                     this,
                     "That is not a valid destination. Please select a highlighted cell.");
-
             return;
         }
 
